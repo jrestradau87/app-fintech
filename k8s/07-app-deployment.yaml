@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmaster-app
+  namespace: taskmaster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: taskmaster-app
+  template:
+    metadata:
+      labels:
+        app: taskmaster-app
+    spec:
+      containers:
+        - name: taskmaster-app
+          image: <TU_IMAGEN_ECR>
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: taskmaster-config
+            - secretRef:
+                name: taskmaster-secret
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 40
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 20

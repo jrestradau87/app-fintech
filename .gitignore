@@ -1,0 +1,38 @@
+# Maven / Spring Boot build output
+target/
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / frontend tooling
+node_modules/
+
+# Local environment and credentials
+.env
+.gitcredentials.local
+
+# Local runtime files
+*.pid
+*.seed
+*.tmp
+*.temp
+
+# Java
+hs_err_pid*
+replay_pid*
+*.tar
+*.tar.gz
+*.zip

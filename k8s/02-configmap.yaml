@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskmaster-config
+  namespace: taskmaster
+data:
+  SPRING_APPLICATION_NAME: "TaskMaster IA"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql-service:3306/taskmaster_ia?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+  SPRING_DATASOURCE_USERNAME: "root"
+  SPRING_DATASOURCE_DRIVER_CLASS_NAME: "com.mysql.cj.jdbc.Driver"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
+  SPRING_JPA_SHOW_SQL: "true"
+  SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: "org.hibernate.dialect.MySQL8Dialect"
+  SPRING_THYMELEAF_CACHE: "false"
+  SERVER_PORT: "8080"
